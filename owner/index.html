@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex"><meta name="referrer" content="no-referrer">
+<title>老闆頁</title>
+<style>
+:root{--ink:#1f2b41;--paper:#f7f4ee;--line:#d6d1c6;--mute:#58606f;--mark:#a8432c}
+*{box-sizing:border-box;margin:0;padding:0}html{background:#dfe1e4}[hidden]{display:none!important}
+body{font-family:"PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif;color:var(--ink);font-size:16px;line-height:1.5;-webkit-font-smoothing:antialiased}
+main{max-width:430px;margin:0 auto;background:var(--paper);min-height:100vh;min-height:100dvh;padding-bottom:96px}
+button,input,select,textarea{font:inherit;color:inherit;border-radius:0}button{background:none;border:0;cursor:pointer;text-align:left}
+button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:2px solid var(--mark);outline-offset:2px}
+header{padding:22px 22px 6px;display:flex;justify-content:space-between;align-items:baseline;gap:12px}h1{font-size:24px;font-weight:600}header button{color:var(--mute);font-size:15px;padding:8px 0}
+nav{position:fixed;left:0;right:0;bottom:0;max-width:430px;margin:0 auto;background:var(--ink);display:grid;grid-template-columns:repeat(4,1fr);padding-bottom:env(safe-area-inset-bottom);z-index:5}
+nav button{color:#c6cbd6;text-align:center;padding:17px 4px;font-weight:600}nav .s{color:#fff;box-shadow:inset 0 4px 0 #e2a08f}
+h2{font-size:17px;padding:22px 22px 8px;display:flex;justify-content:space-between;border-bottom:1px solid var(--ink);margin:0 0 0}h2 span{font-weight:400;color:var(--mute);font-size:15px}
+.b{border-bottom:1px solid var(--line)}.b>button{display:flex;gap:16px;width:100%;padding:15px 22px;align-items:baseline}.b time{font-size:21px;font-weight:600;min-width:62px}.b .n{flex:1;min-width:0}.b .n b{font-size:17px}.b .n p{color:var(--mute);font-size:15px;overflow-wrap:anywhere}
+.tag{font-size:14px;font-weight:600;white-space:nowrap}.tag.w{color:#fff;background:var(--mark);padding:2px 8px}.tag.g{color:var(--mute);font-weight:400}
+.d{padding:0 22px 20px 100px}.d pre{font:inherit;white-space:pre-wrap;color:var(--mute);font-size:15px;overflow-wrap:anywhere}.d a{display:inline-block;color:var(--ink);font-weight:600;padding:6px 0 10px;font-size:17px}
+.r{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.r button{border:1px solid var(--ink);padding:10px 14px;font-weight:600}.r .p{background:var(--ink);color:#fff}.r .m{border-color:var(--line);color:var(--mute);font-weight:400}.r .x{background:var(--mark);border-color:var(--mark);color:#fff}
+.e{padding:28px 22px;color:var(--mute)}
+.f{padding:16px 22px 0}.f label,.f .l{display:block;font-weight:600;margin-bottom:6px}.f em{font-style:normal;font-weight:400;color:var(--mute);font-size:14px;margin-left:6px}
+input,select,textarea{width:100%;border:1px solid #aaa69c;background:#fff;padding:11px 12px;font-size:17px;min-height:48px;-webkit-appearance:none;appearance:none}input[type=checkbox]{width:24px;height:24px;min-height:0;padding:0;-webkit-appearance:auto;appearance:auto;accent-color:var(--ink);flex:none}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}.go{display:block;width:calc(100% - 44px);margin:22px 22px 0;background:var(--ink);color:#fff;text-align:center;padding:15px;font-weight:600;font-size:17px}.go[disabled]{opacity:.5}
+.er{color:var(--mark);font-weight:600;padding:14px 22px 0}.er:empty{display:none}
+.say{margin:16px 22px 0;background:#fff;border-left:4px solid var(--mark);padding:14px 16px}.say b{display:block;margin-bottom:4px}.say .r{margin-top:10px}
+.w{display:grid;grid-template-columns:24px 24px minmax(0,1fr) 16px minmax(0,1fr);gap:8px;align-items:center;padding:8px 22px;border-bottom:1px solid var(--line)}.w input{padding:8px 4px;min-height:44px;text-align:center;font-size:16px}.w input::-webkit-calendar-picker-indicator{display:none}select{background:linear-gradient(45deg,transparent 50%,var(--ink) 50%) calc(100% - 20px) 55%/7px 7px no-repeat,linear-gradient(-45deg,transparent 50%,var(--ink) 50%) calc(100% - 13px) 55%/7px 7px no-repeat,#fff;padding-right:36px}.two>div{min-width:0}.w u{text-decoration:none;text-align:center;color:var(--mute)}.w b{font-size:17px}.w .rest{grid-column:3/6;display:grid;grid-template-columns:minmax(0,1fr) 16px minmax(0,1fr);gap:8px;align-items:center}.w .rest small{grid-column:1/4;color:var(--mute);font-size:14px;margin-bottom:-4px}.w .add{grid-column:3/6;font-size:14px;color:var(--mute);padding:4px 0 6px;text-decoration:underline}.w.off .t{visibility:hidden}.w.off{align-items:center}
+.ld{min-height:80vh;display:flex;align-items:center;justify-content:center;padding:30px;color:var(--mute);text-align:center}
+</style></head><body><main>
+<div class="ld" id="ld">正在打開</div>
+<div id="app" hidden><header><h1 id="h"></h1><button id="re">重新整理</button></header>
+<div id="say"></div>
+<section id="s0"></section>
+<section id="s1" hidden>
+ <div class="f"><label for="a1">項目</label><select id="a1"></select></div>
+ <div class="f two"><div><label for="a2">日期</label><input type="date" id="a2"></div><div><label for="a3">時間</label><input type="time" id="a3" step="300"></div></div>
+ <div class="f" id="aw"><label for="a4">誰來做</label><select id="a4"></select></div>
+ <div id="an"><div class="f"><label for="a5">客人怎麼稱呼</label><input id="a5" maxlength="40"></div>
+ <div class="f"><label for="a6">手機<em>可以不填</em></label><input id="a6" type="tel" maxlength="20"></div>
+ <div class="f"><label for="a7">備註<em>可以不填</em></label><input id="a7" maxlength="300"></div></div>
+ <p class="er" id="ae" role="alert"></p><button class="go" id="ag"></button><button class="go" id="af" style="background:var(--mark)" hidden>還是要排進去</button>
+</section>
+<section id="s2" hidden>
+ <div class="f"><label for="o0">要做什麼</label><select id="o0"><option value="休假">這天休息</option><option value="部分">只休幾個小時</option><option value="加開">多開幾個小時</option></select></div>
+ <div class="f"><label for="o1">哪一天</label><input type="date" id="o1"></div>
+ <div class="f two" id="ot" hidden><div><label for="o2">從</label><input type="time" id="o2"></div><div><label for="o3">到</label><input type="time" id="o3"></div></div>
+ <div class="f" id="ow"><label for="o4">誰</label><select id="o4"></select></div>
+ <div class="f"><label for="o5">備註<em>客人看不到</em></label><input id="o5" maxlength="60"></div>
+ <p class="er" id="oe" role="alert"></p><button class="go" id="og">存起來</button><div id="ol" style="margin-top:20px"></div>
+</section>
+<section id="s3" hidden><div class="f" id="ww"><label for="w0">誰的班表</label><select id="w0"></select></div><p class="e" style="padding:14px 22px 10px">每週固定的上班時間，打勾的日子客人才約得到</p><div id="wl"></div><p class="er" id="we" role="alert"></p><button class="go" id="wg">存班表</button></section>
+<nav><button data-t="0">預約</button><button data-t="1">新增</button><button data-t="2">休假</button><button data-t="3">班表</button></nav></div>
+</main><script>
+var Q=new URLSearchParams(location.search),SID=/^AKfy[\w-]{20,}$/.test(Q.get('s')||'')?Q.get('s'):'AKfycbyVQxwPUDyu9rfT2t7kYsXw8p0zJYBBWIShKpVyiRmvuZ-FzULjLnKGZF_HV8ZTqG1R';
+var EXEC='https://script.google.com/macros/s/'+SID+'/exec',KK='boss-'+SID.slice(-12),KEY=(location.hash.match(/k=(\w+)/)||[])[1]||'';
+try{if(KEY){localStorage.setItem(KK,KEY);history.replaceState(null,'',location.pathname+location.search)}else KEY=localStorage.getItem(KK)||''}catch(e){}
+var $=function(i){return document.getElementById(i)},D,W='日一二三四五六'.split(''),mv=null,openId='',tab=0,shift;
+function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
+/* Google 偶爾會卡住：5 秒沒回就再問一次，先回來的算數。會重複寫入的動作不重問 */
+function post(b){return fetch(EXEC,{method:'POST',credentials:'omit',headers:{'Content-Type':'text/plain;charset=utf-8'},body:b}).then(function(r){return r.json()}).then(function(r){if(!r.ok)throw new Error(String(r.error).replace(/^Error: /,''));return r.data})}
+function hedge(b,again){return new Promise(function(ok,no){var sent=0,back=0,end=false,max=again?3:1;function go(){if(end||sent>=max)return;sent++;post(b).then(function(d){end=true;ok(d)},function(e){back++;if(end)return;if(/[\u4e00-\u9fff]/.test(e.message)||back>=max){end=true;return no(e)}if(back===sent)setTimeout(go,600)})}go();setTimeout(go,5000);setTimeout(go,14000)})}
+function rid(){var a=new Uint8Array(16);crypto.getRandomValues(a);return Array.from(a,function(x){return(x<16?'0':'')+x.toString(16)}).join('')}
+function api(fn,a){return hedge(JSON.stringify({fn:fn,args:[a||{}],key:KEY}),/^own(Init|Add)$/.test(fn))}
+function why(e){return/[一-鿿]/.test(e.message)?e.message:'沒有存進去，請再按一次'}
+function md(d){var p=d.split('-');return(+p[1])+' / '+(+p[2])}
+function btn(t,c,f){var b=el('button',c,t);b.onclick=f;return b}
+function opts(s,a,f){s.innerHTML='';a.forEach(function(x){var o=el('option',null,f?f(x):x);o.value=x;s.append(o)})}
+function go(t){tab=t;for(var i=0;i<4;i++)$('s'+i).hidden=i!==t;document.querySelectorAll('nav button').forEach(function(b,i){b.className=i===t?'s':'';b.setAttribute('aria-current',i===t)});$('h').textContent=['預約',mv?'改時間':'新增預約','休假和加開','每週班表'][t];scrollTo(0,0)}
+document.querySelectorAll('nav button').forEach(function(b,i){b.onclick=function(){$('say').innerHTML='';mv=null;if(i===1)form();go(i)}});
+function load(){return api('ownInit').then(function(d){D=d;document.title=d.店名+' 老闆頁';var many=d.人員.length>1;$('aw').hidden=$('ow').hidden=$('ww').hidden=!many;opts($('a1'),d.項目.map(function(x){return x.名稱}));opts($('a4'),d.人員);opts($('o4'),[''].concat(many?d.人員:[]),function(x){return x||(many?'全部的人':'我')});var k=$('w0').value;opts($('w0'),d.人員);if(d.人員.indexOf(k)>=0)$('w0').value=k;list();offs();week()})}
+function boot(){if(!KEY){$('ld').textContent='這個網址少了鑰匙，請從試算表的「設定」分頁重新打開';return}load().then(function(){$('ld').hidden=true;$('app').hidden=false;form();go(0)}).catch(function(e){$('ld').textContent=/網址/.test(e.message)?e.message:'現在打不開，請晚一點再試'})}
+$('re').onclick=function(){var b=this;b.textContent='讀取中';load().catch(function(){}).then(function(){b.textContent='重新整理'})};
+/* 通知客人：傳出去了就說一聲，沒有就給一段可以複製的話 */
+function say(r,done){var h=$('say');h.innerHTML='';var d=el('div','say');d.append(el('b',null,done));if(r&&r.訊息){d.append(el('div',null,r.已通知?'已經用 LINE 跟客人說了':r.訊息));if(!r.已通知){var x=el('div','r');x.append(btn('複製這句給客人','',function(){var b=this;navigator.clipboard.writeText(r.訊息).then(function(){b.textContent='複製好了'},function(){b.textContent='按住上面的字複製'})}));d.append(x)}}h.append(d);scrollTo(0,0)}
+function list(){var h=$('s0'),now=D.今天,last='';h.innerHTML='';
+ var up=D.預約.filter(function(b){return b.日期>=now}),old=D.預約.filter(function(b){return b.日期<now}).reverse();
+ if(!up.length)h.append(el('p','e','接下來還沒有人約'));
+ up.forEach(function(b){if(b.日期!==last){last=b.日期;var t=el('h2',null,(b.日期===now?'今天　':'')+md(b.日期)+' 星期'+b.星期);t.append(el('span',null,up.filter(function(x){return x.日期===last}).length+' 位'));h.append(t)}h.append(item(b))});
+ if(old.length){var x=el('h2',null,'最近兩週來過的');h.append(x);old.forEach(function(b){h.append(item(b,true))})}}
+function item(b,old){var w=el('div','b'),m=el('button'),n=el('div','n'),s=b.狀態;n.append(el('b',null,b.稱呼),el('p',null,(old?md(b.日期)+'，':'')+b.項目+(b.誰?'，'+b.誰:'')));m.append(el('time',null,b.開始),n);
+ var tg=s==='待確認'?['等你確認','tag w']:s==='放鳥'||s==='來過了'?[s==='放鳥'?'沒來':s,'tag g']:b.回覆?['會到','tag']:b.提醒?['提醒過了','tag g']:null;if(tg)m.append(el('span',tg[1],tg[0]));w.append(m);m.setAttribute('aria-expanded',openId===b.id);
+ m.onclick=function(){openId=openId===b.id?'':b.id;list()};if(openId!==b.id)return w;
+ var d=el('div','d');if(b.手機){var a=el('a',null,b.手機);a.href='tel:'+b.手機.replace(/\D/g,'');d.append(a)}if(b.回答)d.append(el('pre',null,b.回答));
+ var r=el('div','r'),set=function(st,t){return function(){var q=this;q.disabled=true;api('ownStatus',{id:b.id,status:st}).then(function(x){openId='';return load().then(function(){say(x,t)})}).catch(function(e){q.disabled=false;say(null,why(e))})}};
+ if(s==='待確認')r.append(btn('確認這筆','p',set('已預約','確認好了')));
+ if(!old)r.append(btn('改時間','',function(){mv=b;form();go(1)}));
+ if(old||b.日期===D.今天){r.append(btn('來過了','',set('來過了','記好了')),btn('沒來','',set('放鳥','記下來了，沒來 2 次就不能再自己約')))}
+ if(!old)r.append(btn('取消','m',function(){r.innerHTML='';r.append(btn('確定取消','x',set('取消','取消好了，時段已經放回去')),btn('先不要','m',list))}));
+ d.append(r);w.append(d);return w}
+function form(){$('ae').textContent='';$('af').hidden=true;$('an').hidden=!!mv;$('a1').disabled=!!mv;$('ag').textContent=mv?'改成這個時間':'加進預約簿';$('a1').value=mv?mv.項目:D.項目[0].名稱;$('a2').value=mv?mv.日期:D.今天;$('a3').value=mv?mv.開始:'';$('a4').value=mv&&mv.誰||D.人員[0];$('a5').value=$('a6').value=$('a7').value=''}
+var RID='';
+function save(force){RID=RID||rid();var q=mv?{id:mv.id}:{rid:RID,service:$('a1').value,name:$('a5').value,phone:$('a6').value,note:$('a7').value},was=mv;q.date=$('a2').value;q.start=$('a3').value;q.who=$('a4').value;q.force=force;$('ag').disabled=$('af').disabled=true;$('ae').textContent='';$('af').hidden=true;
+ api(mv?'ownMove':'ownAdd',q).then(function(r){RID='';mv=null;openId='';return load().then(function(){form();go(0);say(r,was?'改好了':'加好了')})}).catch(function(e){$('ae').textContent=why(e).replace('撞到：','');$('af').hidden=!/撞到/.test(e.message);$('ae').scrollIntoView({block:'center'})}).then(function(){$('ag').disabled=$('af').disabled=false})}
+$('ag').onclick=function(){save(false)};$('af').onclick=function(){save(true)};
+$('o0').onchange=function(){$('ot').hidden=this.value==='休假'};
+$('og').onclick=function(){var g=this,k=$('o0').value,part=k!=='休假';$('oe').textContent='';if(part&&!($('o2').value&&$('o3').value)){$('oe').textContent='幾點到幾點還沒選';return}g.disabled=true;
+ api('ownOff',{date:$('o1').value,start:part?$('o2').value:'',end:part?$('o3').value:'',who:$('o4').value,kind:k==='加開'?'加開':'休假',note:$('o5').value}).then(function(r){return load().then(function(){$('o1').value=$('o5').value='';say(null,r.撞到.length?'存好了，不過這段時間已經有人約：'+r.撞到.join('、')+'，記得幫他們改時間':'存好了')})}).catch(function(e){$('oe').textContent=why(e)}).then(function(){g.disabled=false})};
+function offs(){var h=$('ol');h.innerHTML='';if(!D.休假.length)return;h.append(el('h2',null,'已經排好的'));D.休假.forEach(function(o){var w=el('div','b'),m=el('div'),n=el('div','n');m.style.cssText='display:flex;gap:16px;padding:14px 22px;align-items:center';n.append(el('b',null,(o.kind==='加開'?'加開 ':'')+(o.start?o.start+' 到 '+o.end:'整天休息')),el('p',null,[o.who||(D.人員.length>1?'全部的人':''),o.note].filter(Boolean).join('，')));m.append(el('time',null,md(o.date)),n);var r=el('div','r');r.style.marginTop=0;r.append(btn('拿掉','m',function(){this.disabled=true;api('ownOffDel',o).then(load).then(function(){say(null,'拿掉了')}).catch(function(e){say(null,why(e))})}));m.append(r);w.append(m);h.append(w)})}
+function week(){shift=JSON.parse(JSON.stringify(D.班表[$('w0').value]||{}));$('we').textContent='';draw()}
+$('w0').onchange=week;
+function tm(d,i,j,l){var x=el('input','t');x.type='time';x.step=300;x.value=(shift[d][i][j]||'').padStart(5,'0');x.setAttribute('aria-label','星期'+d+l);x.onchange=function(){shift[d][i][j]=x.value};return x}
+function draw(){var h=$('wl');h.innerHTML='';W.slice(1).concat('日').forEach(function(d){var a=shift[d]=shift[d]||[],w=el('div','w'+(a.length?'':' off')),c=el('input');c.type='checkbox';c.checked=!!a.length;c.setAttribute('aria-label','星期'+d+'上班');c.onchange=function(){shift[d]=c.checked?[['10:00','18:00']]:[];draw()};w.append(c,el('b',null,d));
+ if(!a.length){var s=el('span',null,'休息');s.style.cssText='grid-column:3/6;color:var(--mute);line-height:44px';w.append(s)}
+ else{w.append(tm(d,0,0,'開始'),el('u',null,'到'),tm(d,0,1,'結束'));for(var i=1;i<a.length;i++){var r=el('div','rest');r.append(el('small',null,'第 '+(i+1)+' 段'),tm(d,i,0,'第 '+(i+1)+' 段開始'),el('u',null,'到'),tm(d,i,1,'第 '+(i+1)+' 段結束'));w.append(r)}
+  w.append(a.length<2?btn('中間有休息，分成兩段','add',function(){var e=a[0][1];a[0][1]='12:00';a.push(['13:00',e>'13:00'?e:'18:00']);draw()}):btn('合成一段','add',function(){shift[d]=[[a[0][0],a[a.length-1][1]]];draw()}))}
+ h.append(w)})}
+$('wg').onclick=function(){var g=this;g.disabled=true;$('we').textContent='';api('ownShift',{who:$('w0').value,week:shift}).then(load).then(function(){say(null,'班表存好了，客人現在看到的就是新的時間')}).catch(function(e){$('we').textContent=why(e)}).then(function(){g.disabled=false})};
+boot();
+</script></body></html>
