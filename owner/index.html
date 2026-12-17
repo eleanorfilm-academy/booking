@@ -76,13 +76,14 @@ function list(){var h=$('s0'),now=D.今天,last='';h.innerHTML='';
  up.forEach(function(b){if(b.日期!==last){last=b.日期;var t=el('h2',null,(b.日期===now?'今天　':'')+md(b.日期)+' 星期'+b.星期);t.append(el('span',null,up.filter(function(x){return x.日期===last}).length+' 位'));h.append(t)}h.append(item(b))});
  if(old.length){var x=el('h2',null,'最近兩週來過的');h.append(x);old.forEach(function(b){h.append(item(b,true))})}}
 function item(b,old){var w=el('div','b'),m=el('button'),n=el('div','n'),s=b.狀態;n.append(el('b',null,b.稱呼),el('p',null,(old?md(b.日期)+'，':'')+b.項目+(b.誰?'，'+b.誰:'')));m.append(el('time',null,b.開始),n);
- var tg=s==='待確認'?['等你確認','tag w']:s==='放鳥'||s==='來過了'?[s==='放鳥'?'沒來':s,'tag g']:b.回覆?['會到','tag']:b.提醒?['提醒過了','tag g']:null;if(tg)m.append(el('span',tg[1],tg[0]));w.append(m);m.setAttribute('aria-expanded',openId===b.id);
+ var tg=s==='待確認'?['等你確認','tag w']:b.正式?['正式客人','tag']:s==='放鳥'||s==='來過了'?[s==='放鳥'?'沒來':s,'tag g']:b.回覆?['會到','tag']:b.提醒?['提醒過了','tag g']:null;if(tg)m.append(el('span',tg[1],tg[0]));w.append(m);m.setAttribute('aria-expanded',openId===b.id);
  m.onclick=function(){openId=openId===b.id?'':b.id;list()};if(openId!==b.id)return w;
  var d=el('div','d');if(b.手機){var a=el('a',null,b.手機);a.href='tel:'+b.手機.replace(/\D/g,'');d.append(a)}if(b.回答)d.append(el('pre',null,b.回答));
  var r=el('div','r'),set=function(st,t){return function(){var q=this;q.disabled=true;api('ownStatus',{id:b.id,status:st}).then(function(x){openId='';return load().then(function(){say(x,t)})}).catch(function(e){q.disabled=false;say(null,why(e))})}};
  if(s==='待確認')r.append(btn('確認這筆','p',set('已預約','確認好了')));
  if(!old)r.append(btn('改時間','',function(){mv=b;form();go(1)}));
  if(old||b.日期===D.今天){r.append(btn('來過了','',set('來過了','記好了')),btn('沒來','',set('放鳥','記下來了，沒來 2 次就不能再自己約')))}
+ if(s==='來過了'){var reg=function(on,t){return function(){var q=this;q.disabled=true;api('ownRegular',{id:b.id,on:on}).then(function(){openId='';return load().then(function(){say(null,t)})}).catch(function(e){q.disabled=false;say(null,/沒有這個動作/.test(e.message)?'這個按鈕要先把預約簿的程式換成新版才能用':why(e))})}};r.append(b.正式?btn('不算正式客人','m',reg(false,'改好了，這位不算回頭')):btn('變成正式客人','p',reg(true,'記好了，這位算回頭了')))}
  if(!old)r.append(btn('取消','m',function(){r.innerHTML='';r.append(btn('確定取消','x',set('取消','取消好了，時段已經放回去')),btn('先不要','m',list))}));
  d.append(r);w.append(d);return w}
 function form(){$('ae').textContent='';$('af').hidden=true;$('an').hidden=!!mv;$('a1').disabled=!!mv;$('ag').textContent=mv?'改成這個時間':'加進預約簿';$('a1').value=mv?mv.項目:D.項目[0].名稱;$('a2').value=mv?mv.日期:D.今天;$('a3').value=mv?mv.開始:'';$('a4').value=mv&&mv.誰||D.人員[0];$('a5').value=$('a6').value=$('a7').value=''}
