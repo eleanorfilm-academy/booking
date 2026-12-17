@@ -49,7 +49,7 @@ input,select,textarea{width:100%;border:1px solid #aaa69c;background:#fff;paddin
 <section id="s3" hidden><div class="f" id="ww"><label for="w0">誰的班表</label><select id="w0"></select></div><p class="e" style="padding:14px 22px 10px">每週固定的上班時間，打勾的日子客人才約得到</p><div id="wl"></div><p class="er" id="we" role="alert"></p><button class="go" id="wg">存班表</button></section>
 <nav><button data-t="0">預約</button><button data-t="1">新增</button><button data-t="2">休假</button><button data-t="3">班表</button></nav></div>
 </main><script>
-var Q=new URLSearchParams(location.search),SID=/^AKfy[\w-]{20,}$/.test(Q.get('s')||'')?Q.get('s'):'AKfycbyVQxwPUDyu9rfT2t7kYsXw8p0zJYBBWIShKpVyiRmvuZ-FzULjLnKGZF_HV8ZTqG1R';
+var Q=new URLSearchParams(location.search),SID=!Q.get('s')?'AKfycbyVQxwPUDyu9rfT2t7kYsXw8p0zJYBBWIShKpVyiRmvuZ-FzULjLnKGZF_HV8ZTqG1R':/^AKfy[\w-]{20,}$/.test(Q.get('s'))?Q.get('s'):'';
 var EXEC='https://script.google.com/macros/s/'+SID+'/exec',KK='boss-'+SID.slice(-12),KEY=(location.hash.match(/k=(\w+)/)||[])[1]||'';
 try{if(KEY){localStorage.setItem(KK,KEY);history.replaceState(null,'',location.pathname+location.search)}else KEY=localStorage.getItem(KK)||''}catch(e){}
 var $=function(i){return document.getElementById(i)},D,W='日一二三四五六'.split(''),mv=null,openId='',tab=0,shift;
@@ -66,7 +66,7 @@ function opts(s,a,f){s.innerHTML='';a.forEach(function(x){var o=el('option',null
 function go(t){tab=t;for(var i=0;i<4;i++)$('s'+i).hidden=i!==t;document.querySelectorAll('nav button').forEach(function(b,i){b.className=i===t?'s':'';b.setAttribute('aria-current',i===t)});$('h').textContent=['預約',mv?'改時間':'新增預約','休假和加開','每週班表'][t];scrollTo(0,0)}
 document.querySelectorAll('nav button').forEach(function(b,i){b.onclick=function(){$('say').innerHTML='';mv=null;if(i===1)form();go(i)}});
 function load(){return api('ownInit').then(function(d){D=d;document.title=d.店名+' 老闆頁';var many=d.人員.length>1;$('aw').hidden=$('ow').hidden=$('ww').hidden=!many;opts($('a1'),d.項目.map(function(x){return x.名稱}));opts($('a4'),d.人員);opts($('o4'),[''].concat(many?d.人員:[]),function(x){return x||(many?'全部的人':'我')});var k=$('w0').value;opts($('w0'),d.人員);if(d.人員.indexOf(k)>=0)$('w0').value=k;list();offs();week()})}
-function boot(){if(!KEY){$('ld').textContent='這個網址少了鑰匙，請從試算表的「設定」分頁重新打開';return}load().then(function(){$('ld').hidden=true;$('app').hidden=false;form();go(0)}).catch(function(e){$('ld').textContent=/網址/.test(e.message)?e.message:'現在打不開，請晚一點再試'})}
+function boot(){if(!KEY||!SID){$('ld').textContent='老闆頁的網址不完整，回預約簿按「預約系統」的「我的網址」，重新複製一次';return}load().then(function(){$('ld').hidden=true;$('app').hidden=false;form();go(0)}).catch(function(e){$('ld').textContent=/網址/.test(e.message)?e.message:'現在打不開，請晚一點再試'})}
 $('re').onclick=function(){var b=this;b.textContent='讀取中';load().catch(function(){}).then(function(){b.textContent='重新整理'})};
 /* 通知客人：傳出去了就說一聲，沒有就給一段可以複製的話 */
 function say(r,done){var h=$('say');h.innerHTML='';var d=el('div','say');d.append(el('b',null,done));if(r&&r.訊息){d.append(el('div',null,r.已通知?'已經用 LINE 跟客人說了':r.訊息));if(!r.已通知){var x=el('div','r');x.append(btn('複製這句給客人','',function(){var b=this;navigator.clipboard.writeText(r.訊息).then(function(){b.textContent='複製好了'},function(){b.textContent='按住上面的字複製'})}));d.append(x)}}h.append(d);scrollTo(0,0)}

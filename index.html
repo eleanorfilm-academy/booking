@@ -82,9 +82,9 @@ function face(F,c){F=F||{};var P=F.照片||{},ok=function(v){return/^data:image\
  put('hp',P.主照片);put('cp',P.主照片);$('hp').style.objectPosition=$('cp').style.objectPosition={左:'7%',右:'93%'}[F.位置]||'50%';if(!ok(P.主照片))$('hero').classList.add('no');
  (F.重點||[]).forEach(function(r){$('facts').append(row(r[0],r[1]))});$('facts').hidden=!(F.重點||[]).length;
  $('wk').hidden=!ok(P.作品);put('wi',P.作品);put('wj',P.小照片);$('wf').hidden=!ok(P.小照片);$('wc').textContent=F.小照片說明||'';$('wt').textContent=F.作品說明||'';$('wt').hidden=!F.作品說明}
-/* 網址後面的 s 是這家店的預約簿，只接受 Google 的格式 */
+/* 網址後面的 s 是這家店的預約簿，只接受 Google 的格式。有 s 但不完整就停下來，不能帶客人到別家店 */
 var Q=new URLSearchParams(location.search),ST=new URLSearchParams((Q.get('liff.state')||'').replace(/^[^?]*\?/,'')),get=function(k){return Q.get(k)||ST.get(k)||''};
-var SID=/^AKfy[\w-]{20,}$/.test(get('s'))?get('s'):'AKfycbyVQxwPUDyu9rfT2t7kYsXw8p0zJYBBWIShKpVyiRmvuZ-FzULjLnKGZF_HV8ZTqG1R';
+var SID=!get('s')?'AKfycbyVQxwPUDyu9rfT2t7kYsXw8p0zJYBBWIShKpVyiRmvuZ-FzULjLnKGZF_HV8ZTqG1R':/^AKfy[\w-]{20,}$/.test(get('s'))?get('s'):'';
 var EXEC='https://script.google.com/macros/s/'+SID+'/exec',IDT='',KEY='booking-'+SID.slice(-12);
 function mem(t){var a=[];try{a=JSON.parse(localStorage.getItem(KEY)||'[]');if(t&&a.indexOf(t)<0){a=a.concat(t).slice(-20);localStorage.setItem(KEY,JSON.stringify(a))}}catch(e){if(t)a=[t]}return a}
 var CHAT=false;
@@ -106,7 +106,7 @@ function go(n){history.pushState({n:n},'');show(n)}
 addEventListener('popstate',function(e){var n=e.state&&e.state.n||1;if(n===3&&!S.time)n=2;if(n===2&&!S.svc)n=1;if(n<4)S.n=n;show(n);if(n===1)home()});
 document.querySelectorAll('[data-b]').forEach(function(b){b.onclick=function(){history.back()}});
 function row(a,b){var d=el('div','ro');d.append(el('b',null,a),el('span',null,b));return d}
-api('apiInit').then(function(c){C=c;document.title=c.店名;
+(SID?api('apiInit'):Promise.reject(new Error('網址不完整'))).then(function(c){C=c;document.title=c.店名;
  face(c.門面,c);
  if(c.付款說明){$('pay').hidden=false;$('pay').textContent=c.付款說明}if(c.備註提示)$('nb').placeholder=c.備註提示;
  var G=[];c.項目.forEach(function(s){var k=s.分類||'';if(G.indexOf(k)<0)G.push(k)});c.項目.slice().sort(function(a,b){return G.indexOf(a.分類||'')-G.indexOf(b.分類||'')}).forEach(function(s,i,L){if(s.分類&&(!i||L[i-1].分類!==s.分類))$('sv').append(el('p','ct',s.分類));var b=el('button','it'),d=el('div'),p=el('strong'),m=String(s.價格||'').match(/^([\d,]+)\s*元(.{0,6})$/);var h=el('b',null,s.名稱);if(s.推薦)h.append(el('q',null,s.推薦===true?'先從這個開始':s.推薦));d.append(h,el('p',null,[s.名稱.indexOf(s.分鐘+' 分鐘')<0&&len(s.分鐘),s.說明].filter(Boolean).join('，')),el('u',null,'選這個'));p.textContent=m?m[1]:s.價格||'';if(m)p.append(el('small',null,'元'+m[2]));b.append(el('i',null,NUM[i]||i+1),d,p);b.onclick=function(){pick(s)};$('sv').append(b)});
@@ -120,7 +120,7 @@ api('apiInit').then(function(c){C=c;document.title=c.店名;
  history.replaceState({n:1},'');return line(c.LIFF)}).then(function(){
  var m=get('m');if(!m){show(1);return home()}
  return (get('a')==='ok'?api('apiComing',[{token:m}]).then(function(b){return[b]}):api('apiMine',[{tokens:[m],idToken:IDT}])).then(function(a){var b=a.filter(function(x){return x.管理碼===m})[0];show(1);if(b){mem(m);card(b,b.會到&&get('a')==='ok'?'收到，到時候見':'你的預約')}home()})
- .catch(function(e){show(1);home()})}).catch(function(){show(0);$('p0').textContent='現在打不開，請晚一點再試，或直接傳 LINE 給我們'});
+ .catch(function(e){show(1);home()})}).catch(function(){show(0);$('p0').textContent=SID?'現在打不開，請晚一點再試，或直接傳 LINE 給我們':'預約頁的網址不完整，請直接傳 LINE 給我們'});
 function len(n){var h=n/60|0,m=n%60;return n<=60?n+' 分鐘':h+' 小時'+(m===30?'半':m?' '+m+' 分':'')}
 function steps(){['選項目','選時間','留資料'].forEach(function(t,i){[2,3].forEach(function(k){if(!i)$('st'+k).innerHTML='';$('st'+k).append(el('span',i+1===k?'n':'',t))})})}
 function pd(d){var p=d.split('-');return(+p[1])+' / '+(+p[2])}
