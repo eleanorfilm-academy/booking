@@ -69,7 +69,7 @@ function load(){return api('ownInit').then(function(d){D=d;document.title=d.店�
 function boot(){if(!KEY||!SID){$('ld').textContent='老闆頁的網址不完整，回預約簿按「預約系統」的「我的網址」，重新複製一次';return}load().then(function(){$('ld').hidden=true;$('app').hidden=false;form();go(0)}).catch(function(e){$('ld').textContent=/網址/.test(e.message)?e.message:'現在打不開，請晚一點再試'})}
 $('re').onclick=function(){var b=this;b.textContent='讀取中';load().catch(function(){}).then(function(){b.textContent='重新整理'})};
 /* 通知客人：傳出去了就說一聲，沒有就給一段可以複製的話 */
-function say(r,done){var h=$('say');h.innerHTML='';var d=el('div','say');d.append(el('b',null,done));if(r&&r.訊息){d.append(el('div',null,r.已通知?'已經用 LINE 跟客人說了':r.訊息));if(!r.已通知){var x=el('div','r');x.append(btn('複製這句給客人','',function(){var b=this;navigator.clipboard.writeText(r.訊息).then(function(){b.textContent='複製好了'},function(){b.textContent='按住上面的字複製'})}));d.append(x)}}h.append(d);scrollTo(0,0)}
+function say(r,done){var h=$('say');h.innerHTML='';var d=el('div','say');d.append(el('b',null,done));if(r&&r.訊息){d.append(el('div',null,r.已通知?'已經用 '+(r.管道||'LINE')+' 跟客人說了':r.訊息));if(!r.已通知){var x=el('div','r');x.append(btn('複製這句給客人','',function(){var b=this;navigator.clipboard.writeText(r.訊息).then(function(){b.textContent='複製好了'},function(){b.textContent='按住上面的字複製'})}));d.append(x)}}h.append(d);scrollTo(0,0)}
 function list(){var h=$('s0'),now=D.今天,last='';h.innerHTML='';
  var up=D.預約.filter(function(b){return b.日期>=now}),old=D.預約.filter(function(b){return b.日期<now}).reverse();
  if(!up.length)h.append(el('p','e','接下來還沒有人約'));

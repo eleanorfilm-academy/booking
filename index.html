@@ -65,6 +65,7 @@ h3{font-family:var(--serif);font-weight:600;font-size:20px;padding:26px 30px 10p
  <div class="sumr"><b id="s3"></b><span id="s3b"></span></div>
  <div class="f"><label for="nm">怎麼稱呼你</label><input id="nm" maxlength="40" autocomplete="name"></div>
  <div class="f"><label for="ct">手機</label><input id="ct" type="tel" inputmode="tel" maxlength="20" autocomplete="tel" placeholder="0912 345 678" aria-describedby="cm"><p class="fm" id="cm" role="status">臨時有變動才聯絡得到你</p></div>
+ <div class="f" id="fe" hidden><label for="em">Email<em>可以不填</em></label><input id="em" type="email" inputmode="email" maxlength="100" autocomplete="email" aria-describedby="eh"><p class="fm" id="eh">填了會寄確認信，前一天也會提醒你</p></div>
  <div id="qs"></div>
  <div class="f"><label for="nb">有什麼想先說的<em>可以不填</em></label><textarea id="nb" rows="3" maxlength="300" placeholder="例如會帶小孩一起來、想約別的時間"></textarea></div>
  <label class="ag"><input type="checkbox" id="ag"><span>我會準時到，臨時不能來會提早說</span></label><div class="nt" id="nt"></div><p class="nt" id="pay" hidden></p><p class="nt pv" id="pc" hidden>約好後會幫你在聊天室留一則訊息，之後好找</p><p class="nt pv">你的資料不會公開，只用來聯絡這次預約</p><p class="er" id="er" role="alert"></p>
@@ -158,13 +159,13 @@ function list(){var h=$('ls'),a=S.date&&(S.bad?'x':SL[key(S.date)]);h.innerHTML=
  if(!a.length){h.append(el('p','hint','這天剛好約滿了，換一天看看'));return}
  [['上午',0,12],['下午',12,18],['晚上',18,24]].forEach(function(g){var x=a.filter(function(t){return +t.slice(0,2)>=g[1]&&+t.slice(0,2)<g[2]});if(!x.length)return;var r=el('div','dp'),q=el('div');x.forEach(function(t){var b=el('button',S.time===t?'s':'',t);b.setAttribute('aria-pressed',S.time===t);b.onclick=function(){S.time=t;list()};q.append(b)});r.append(el('span',null,g[0]),q);h.append(r)})}
 function dt(){var p=S.date.split('-');return(+p[1])+' 月 '+(+p[2])+' 日（'+wk()+'）'}
-$('g2').onclick=function(){if(S.mv)return move();$('s3').textContent=(+S.date.slice(5,7))+' / '+(+S.date.slice(8))+'　'+S.time;$('s3b').textContent=S.svc.名稱;if(S.svc.價格)$('s3b').append(el('strong',null,S.svc.價格));$('er').textContent='';chk();go(3)};
+$('g2').onclick=function(){if(S.mv)return move();$('s3').textContent=(+S.date.slice(5,7))+' / '+(+S.date.slice(8))+'　'+S.time;$('s3b').textContent=S.svc.名稱;if(S.svc.價格)$('s3b').append(el('strong',null,S.svc.價格));$('er').textContent='';$('fe').hidden=!C.收信箱||!!IDT;chk();go(3)};
 function ph(v){var d=v.replace(/[０-９]/g,function(c){return String.fromCharCode(c.charCodeAt(0)-65248)}).replace(/\D/g,'');if(/^8869\d{8}$/.test(d))d='0'+d.slice(3);return /^09\d{8}$/.test(d)&&!/^09(\d)\1{7}$/.test(d)?d.slice(0,4)+'-'+d.slice(4,7)+'-'+d.slice(7):''}
 function pm(end){var v=$('ct').value.trim(),p=ph(v),m=$('cm'),bad=v&&!p&&(end||v.replace(/\D/g,'').length>=10);m.className='fm'+(bad?' bad':'');m.textContent=p?'會用 '+p+' 聯絡你，再看一次有沒有打對':bad?'手機號碼不對，要 09 開頭共 10 個數字':'臨時有變動才聯絡得到你';$('ct').setAttribute('aria-invalid',!!bad)}
 function chk(){var k=$('nm').value.trim()&&ph($('ct').value)&&$('ag').checked;C.題目.forEach(function(q,i){if(q.必填&&!(S.ans[i]||'').trim())k=false});$('g3').disabled=!k||busy}
 $('nm').oninput=$('ag').onchange=chk;$('ct').oninput=function(){pm();chk()};$('ct').onblur=function(){pm(true)};
 function move(){if(busy)return;busy=true;$('g2').disabled=true;$('g2').textContent='正在改';api('apiMove',[{token:S.mv.管理碼,date:S.date,start:S.time}]).then(function(b){S.mv=null;chat('我把預約改到',b);card(b,'改好囉')}).catch(function(e){S.time=null;load();$('dh').textContent=msg(e)}).then(function(){busy=false})}
 $('g3').onclick=function(){if(busy)return;busy=true;chk();$('g3').textContent='正在幫你留位子';$('er').textContent='';S.rid=S.rid||rid();mem(S.rid);var slow=setTimeout(function(){$('er').textContent='今天比較慢，先不要關掉，位子還在處理'},7000);
- api('apiBook',[{service:S.svc.名稱,date:S.date,start:S.time,name:$('nm').value,phone:$('ct').value,note:$('nb').value,answers:S.ans,idToken:IDT,rid:S.rid}]).then(function(R){S.rid='';$('er').textContent='';mem(R.預約.管理碼);S.time=null;history.replaceState({n:4},'');chat(R.待確認?'我想約這個時間':'我約好了',R.預約);card(R.預約,R.預約.稱呼+'，約好囉')
+ api('apiBook',[{service:S.svc.名稱,date:S.date,start:S.time,name:$('nm').value,phone:$('ct').value,mail:$('fe').hidden?'':$('em').value.trim(),note:$('nb').value,answers:S.ans,idToken:IDT,rid:S.rid}]).then(function(R){S.rid='';$('er').textContent='';mem(R.預約.管理碼);S.time=null;history.replaceState({n:4},'');chat(R.待確認?'我想約這個時間':'我約好了',R.預約);card(R.預約,R.預約.稱呼+'，約好囉');if(R.通知==='Email')$('as').textContent='確認信寄到你的信箱了，沒看到的話找一下垃圾郵件'
  }).catch(function(e){if(/[\u4e00-\u9fff]/.test(e.message))S.rid='';$('er').textContent=/時段/.test(e.message)?'這個時間剛剛被約走了，回上一頁換一個':msg(e);if(/時段/.test(e.message)){S.time=null;load()}}).then(function(){clearTimeout(slow);busy=false;$('g3').textContent='確認預約';chk()})};
 </script></body></html>
